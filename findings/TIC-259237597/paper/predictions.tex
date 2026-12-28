@@ -1,0 +1,147 @@
+\section{Predicting the eclipse times}\label{sec:timing}
+
+\subsection{Three tests on archival observations}
+A small period error over one month accumulates over hundreds of cycles. We first tested the predicted bends in the timing curve, fitting a fresh epoch and mean period. Widely separated sectors then set the clock for absolute predictions in the gaps. Finally we updated the orbit and predicted times beyond the training span (Table~\ref{tab:tests} and Fig.~\ref{fig:forecasts}).
+
+\begin{table*}
+\caption{Successive tests on archival \textit{TESS} sectors. Each row uses all earlier stages for training. Numbers of eclipses refer to usable primaries. Extraction, test sectors, predictions and decision criteria were specified before each retrieval. The first row compares sector means after fitting a line. The last test required no advantage over the free ellipse. Subsequent medians and deviances use individual times on the original forecast clock. A smaller score is better.}\label{tab:tests}
+\centering
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}p{.122\linewidth}p{.305\linewidth}p{.198\linewidth}p{.320\linewidth}@{}}
+\toprule
+New data & Inputs and fixed choices & Fitted on new data & Predictions, measurements and scope\\
+\midrule
+8 sectors\newline 69 eclipses
+& S57 and \gaia\ DR4. Stellar model, inner geometry, signed waveform, comparison clocks and allowed linear correction.
+& \raggedright Local trends, centres and depths. An epoch and slope per waveform.
+& \textit{Curvature.} In S51 and S74 we predicted $-548$ and $+409$\,s after projection. We measured $-560$ and $+464$\,s. $\chi^2=3.99$ versus 53.71 for propagation and 162.16 for a quadratic.\\
+\addlinespace[4pt]
+28 sectors\newline 258 eclipses
+& Nine sectors, 72 remeasured times. Same physical scenario and \gaia\ orbit. New templates, noise prescription and absolute clocks.
+& \raggedright Local noise, trends, centres and depths. No clock or amplitude correction.
+& \textit{Interpolation.} Median absolute errors of 81.5 and 241.0\,s for dynamics and fixed delay. $Q=288.76$ versus 632.07 and $D=291.94$ versus 635.25.\\
+\addlinespace[4pt]
+4 sectors\newline 33 eclipses
+& 37 sectors, 330 times. Updated dynamical fit with \gaia\ constraints, prediction covariances and a free delay ellipse among the controls.
+& \raggedright Same local extraction. No adjustment to any forecast.
+& \textit{Extrapolation.} Median absolute errors 69.0, 207.2 and 66.6\,s for dynamics, \gaia-constrained delay and free ellipse. Respective $D=17.81$, 51.30 and 18.29.\\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\begin{figure*}
+\centering
+\includegraphics[width=\linewidth]{forecasts.pdf}
+\caption{What was predicted before the eclipse times were measured. Panels (a)--(c) show weighted sector means of observed or predicted offsets from a linear ephemeris (O$-$C). Symbols are separated horizontally within a sector. Dotted vertical lines indicate gaps in sector numbering. Bars are measurement errors of means before any projection and exclude forecast uncertainty. (a) Each series has had its own line removed on the accepted cycles. (b, c) The reference is the fixed window ephemeris. The orange triangles give the integrated delay of AB alone in (a), a Keplerian delay at the catalogue elements in (b) and a fitted delay with a \gaia\ penalty in (c). (d) The cumulative distributions use all 33 individual errors in S83--86.}\label{fig:forecasts}
+\alttext{The three-body model follows the observed reversals in the first two sets. In all four last sectors the delay constrained by Gaia predicts the eclipses too late. The free ellipse and the three-body model have almost the same error distribution.}
+\end{figure*}
+
+We withheld public target time series within this project. Catalogue summaries could overlap them. A bulk table from \citet{tey} contained the period before the first design. The scan used only identifiers. We found no record of using that period for prediction. S57 supplied the initial ephemeris, and the first test removes any linear reference ephemeris. Targeted retrieval of the Green fit and the Tey epoch and period came between the first two designs. The oscillation detection was known before the first test, the ExoMiner++ and rotation entries before the third.
+
+Codex agents chose the target and models, defined the tests and recorded forecasts before the logged retrievals. Each test informed the next. Records cannot certify first access. The second scoring code was archived with its outcome. Reconstructing a missing dependency of the first two designs reproduced the saved forecasts. We treat these as sequential archival tests. Re-extractions and combined fits are retrospective.
+
+\subsection{The sign and amplitude of the light-travel delay}\label{sec:delay}
+Let $q=M_\gi/M_\AB$, where $M_\AB=M_{\rm A}+M_{\rm B}$. The outer vector points from the centre of mass of AB to G and the inner vector from B to A. Positive $z$ points away from the observer. We identify the measured radial velocities with G and assume that the photocentre lies on its side of the barycentre. The joint orbit then fixes the sign that astrometry alone would leave ambiguous. We use the periastron argument $\omega_\gi$ of the giant throughout, including for a hypothetical tertiary in the alternative timing solutions.
+
+For an outer period $P_2$, eccentricity $e_2$ and periastron epoch $\tau_2$, the eccentric anomaly obeys $E-e_2\sin E=2\pi(t-\tau_2)/P_2$. In the Keplerian limit, define
+\begin{align}
+h(t)={}&-(\cos E-e_2)\sin\omega_\gi \nonumber\\
+       &-\sqrt{1-e_2^2}\sin E\cos\omega_\gi, \label{eq:h}\\
+\Delta_{\rm L}(t)={}&Lh(t),\qquad
+ L=\frac{qK_\gi P_2\sqrt{1-e_2^2}}{2\pi c}.\label{eq:l}
+\end{align}
+Here $L=a_\AB\sin i_2/c$ and $K_\gi$ is the giant's velocity semiamplitude. The derivative satisfies $c\dot\Delta_{\rm L}=-q(v_\gi-\gamma)$, where $\gamma$ is the systemic velocity. The photocentre semimajor axis cannot replace $a_\AB$. The catalogue gives $P_2=418.0497$\,d, $e_2=0.59312$, $\omega_\gi=282.37^\circ$ and $K_\gi=28.36$\,\kms. We converted the \gaia\ periastron time $57\,936.875-129.56714$ and the next periastron from TCB to TDB before differencing. This moves the epoch earlier by 19.64\,s and shortens the numerical period by 0.560\,s. All eclipse dates use $\bjd-2\,400\,000$, in days.
+
+\subsection{Predicting the perturbation of the inner orbit}
+A joint profile of both branches in S57 gave $t_0=59\,869.474294$ and a local period $P_{\rm loc}=2.52837575$\,d. We used its nine primary cycles to anchor a trial three-body trajectory. A common-age MIST grid \citep{mist} combined photometry, corrected parallax, orbital constraints, atmospheric parameters and the published oscillation maximum. The chosen model had masses $(M_\gi,M_{\rm A},M_{\rm B})=(1.672,1.366,0.527)$\,\ms, radii $(11.824,1.574,0.487)$\,\rs, mutual inclination $1.02^\circ$ and projected light-time scale $L=388.107$\,s. For the fixed delay we used the catalogue shape and computed $a_\AB$ from the trial masses and period by Kepler's law. These masses imply $K_\gi=28.46$\,\kms, slightly above the catalogue value. The secondary phase and eclipse shapes constrained the initial small eccentricity. This model favoured a cooler, more metal-rich giant than spectroscopy indicates. We designated it as the primary prediction among 61 cases varying the geometry, masses and orbital assumptions.
+
+We integrated the Newtonian equations for three point masses. Subtracting the accelerations of A and B leaves a perturbation of order $G_{\rm N}M_\gi r_1/r_2^3$ for inner and outer separations $r_1$ and $r_2$. This changes the time of conjunction even at infinite light speed. We added no sinusoid at the outer period.
+
+The \gaia\ ellipse describes an average over the mission. To approximate this constraint, we sampled 161 equally spaced dates within 910\,d on either side of the \gaia\ reference epoch. We projected the integrated minus Keplerian sky positions and scaled line-of-sight speeds $(x,y,\dot zP_2/2\pi)$ on to the derivatives with respect to the outer elements and subtracted the resulting corrections. We iterated the inner epoch and period until the arrival residuals on the S57 primary cycles had zero weighted intercept and slope. The initial osculating period was then 2.52765419\,d.
+
+At each conjunction we minimised the projected separation of the stars. To first order the apparent position of star $j$ at arrival time $t$ is $\boldsymbol r_{j,\perp}(t)-\boldsymbol v_{j,\perp}(t)z_j(t)/c$. The first two forecasts linearised the minimum condition about geometric conjunction. They already include the path delay of AB and the differential delay within AB. Adding equation~(\ref{eq:l}) again would count propagation twice. We used a sixth-order scheme with 80 and then 160 steps per inner cycle. A comparison with an independent IAS15 integration \citep{rebound,ias} gave maximum differences of 2.06 and 0.033\,s in the calibration case. The last forecast used separate emission times and an apsidal correction as in Section~\ref{sec:joint}.
+
+\subsection{Measuring eclipses without imposing the predicted times}\label{sec:extract}
+We used quality-zero samples from $15\times15$ pixels for S57 and $9\times9$ elsewhere. We removed the delivered barycentric correction and recalculated the geometric delay at the target using spacecraft positions. The change ranged from $-56$ to $+49$\,s over the first two batches. We subtracted the median residual background beyond 3.6 pixels and integrated the eclipse templates over each exposure.
+
+For the first eight sectors we folded each sector at $P_{\rm loc}$ and searched $\pm0.31$\,d for a common shift maximising the sum of the primary and secondary flux contrasts against their wings. We assigned cycles by rounding relative to the shifted S57 ephemeris. No outer-orbit prediction entered this search. In the 1.6-pixel aperture we fitted a symmetric empirical template and quadratic background within $\pm0.1747656$\,d of each shifted centre. We required samples in both wings and on either side of the centre, a well-constrained local shift and a depth signal-to-noise ratio of at least four. All 69 complete primaries passed, compared with only 23 of 71 secondary windows. Each waveform was scored on the same primary times. For example, at cycle $-469$ the sector shift and local fit contributed $+20\,675$ and $+485$\,s respectively.
+
+In the two absolute tests we fixed the aperture radius at 2.05 pixels and took limb-darkened eclipse shapes from the initial stellar model. A straight line through the first eight sector means provided the window period $P_{\rm w}=P_{\rm loc}-44.81292505$\,s. Windows were centred on $t_0+nP_{\rm w}$ for integer or half-integer cycle $n$. This locator contains no outer-orbit signal. We required coverage out to 0.211\,d on both sides within a half-window of 0.289\,d, at least $\max(14,\lfloor0.46\,{\rm d}/\delta t\rfloor)$ samples and no gap exceeding 2.4 cadences $\delta t$. We used a symmetric spike filter and retained negative depths.
+
+Out-of-eclipse flux differences set the weights of white noise, three Matérn-3/2 components (0.009, 0.055 and 0.24\,d) and a cosine at 3.56\,d$^{-1}$ with a Gaussian envelope of scale 0.34\,d. After whitening and projecting out a quadratic, let $\boldsymbol y$ be the flux deficit and $\boldsymbol h(u)$ a unit-depth template at offset $u$. Then
+\begin{equation}
+ U=\boldsymbol h^{\mathsf T}\boldsymbol y,\qquad
+ I=\boldsymbol h^{\mathsf T}\boldsymbol h,\qquad
+ \widehat d=U/I .\label{eq:filter}
+\end{equation}
+In these two tests we maximised $U/\sqrt I$ within $\pm7200$\,s on a 60\,s grid and refined each primary time and curvature error using the three neighbouring values of $U^2/I$. For secondaries we evaluated $U,I$ at the predicted times by cubic spline interpolation in the 28 sectors and local cubic Hermite interpolation in the last four. Stacking $\sum U/\sum I$ preserves the sign without centring shallow eclipses on noise maxima. Quarter-cycle shifts served as controls.
+
+
+\subsection{Scoring predictions and updating the orbit}\label{sec:score}
+\textit{Curvature.} We selected S58 and S73--74 for predicted outer conjunctions and S14, 51, 60, 78 and 82 for sensitivity to departures from a quadratic over the trial orientations. For primary timing errors $\sigma_i$ in seconds, we averaged each series with weights $w_i=(\sigma_i^2+125^2)^{-1}$ and assigned sector variance $1/\sum_{i\in s} w_i+45^2$ in s$^2$. We fitted an epoch and a slope against weighted cycle number separately for every waveform. The designated model required a correction of $+85.05$\,s at cycle zero and $-19.876$\,s per cycle. Its original absolute clock would have missed early eclipses by hours. The projections in Table~\ref{tab:tests} use the cycles actually measured. For six residual degrees of freedom the model gave $\chi^2=3.99$, below the specified limit of 25. It gained over 25 against both linear and quadratic clocks, with a minimum gain over a quadratic of 28.31 after omitting any sector. We found no convincing outer eclipse.
+
+\begin{samepage}
+\textit{Absolute predictions.} For residuals $\boldsymbol r_m$ we scored model $m$ using the measurement covariance $\mat V$ in s$^2$,
+\begin{align}
+ V_{ij}&=\delta_{ij}\max(\sigma_i,125)^2+45^2\,{\bf1}_{s(i)=s(j)},\label{eq:v}\\
+ \mat C_m&=\mat V+\mat F_m,\qquad
+ Q_m=\boldsymbol r_m^{\mathsf T}\mat C_m^{-1}\boldsymbol r_m,\label{eq:q}\\
+ D_m&=Q_m+\ln|\mat C_m|-\ln|\mat V| .\label{eq:d}
+\end{align}
+\end{samepage}
+\noindent Here $\mat F_m$ propagates training uncertainty. The determinant term penalises broad forecasts. A positive gain $D_{\rm alternative}-D_{\rm dynamics}$ favours the dynamical prediction for these data and errors. It has no general significance or odds calibration. We required $Q/N\leq2$ in both absolute tests.
+
+\textit{Interpolation.} The revised coverage and quality cuts retained 63 of the original 69 primaries. With nine in S57 these fixed the initial inner epoch and osculating period for each trial model. The preferred solution gave 59\,869.474530 and 2.52742404\,d, preserving outer phase at fixed time. We held the assumed geometry, masses and catalogue elements fixed. For the integrated clock we propagated the intercept and slope using
+\begin{equation}
+ \mat F=\mat X_{\rm new}(\mat X_{\rm tr}^{\mathsf T}\mat V_{\rm tr}^{-1}
+ \mat X_{\rm tr})^{-1}\mat X_{\rm new}^{\mathsf T},\label{eq:cov}
+\end{equation}
+with design rows $(1,n/250)$ in the training and withheld samples. The analytic controls propagated their fitted terms, including a free delay amplitude where applicable.
+
+We used all remaining assigned sectors through S82. The 258 usable primary eclipses out of 293 listed predictions span cycles $-458$ to $+262$, within the training range $-469$ to $+272$. Five fell below a signal-to-noise ratio of four and were retained. The deviance gains of 343.31 and 322.86 over fixed and fitted-amplitude delay exceeded the specified 16. Gains over a quadratic and the sign-reversed waveform were 536.36 and 2168.77, exceeding 25. Both delay gains stayed above 279 under single-sector deletion. Circular and nearly retrograde trial models improved on the designated model by 2.39 and 0.86. This test therefore does little to determine inner eccentricity or orbital sense.
+
+The 264 signed secondary windows gave $0.515\pm0.021$\,ppt at the assigned times, versus $0.004\pm0.020$\,ppt in 250 displaced windows, with errors estimated across sectors. A subsequent lag scan peaked 270\,s late, consistent with a 300\,s lag suggested by the training data. We therefore allowed the inner eccentricity vector to change in the next forecast.
+
+\textit{Extrapolation.} A new fit to 37 sectors used 330 primary times, 339 signed secondary likelihoods, relative eclipse widths and the correlated \gaia\ catalogue solution. It varied six outer elements, $q$, two inner eccentricity components, inner mass fraction, tilt, relative node, extra apsidal rate, inner epoch and period, and secondary depth. We propagated 128 joint realisations. Each delay control fitted a linear clock and amplitude on the training primaries and propagated its local covariance. One kept the \gaia\ shape fixed. A second allowed $P_2,e_2,\omega_\gi,\tau_2$ to move with a penalty from their catalogue covariance. A third freed all four.
+
+S83--86 provided 33 of 41 predicted events of each type. The primary cycles $+277$ to $+313$ lie beyond the training span. The reference met the requirement of at least 25 primaries in three sectors and beat both \gaia\ delay models and a linear clock by more than the required nine in $D$. The gain of 33.49 over the penalised model remained above 22 on dropping any sector and was 15.55 with 200 and 75\,s floors. The secondary stack gave $0.522\pm0.045$\,ppt against $0.004\pm0.044$\,ppt in 34 displaced windows, with formal errors $(\sum I)^{-1/2}$.
+
+The leverage in these last sectors comes from preserving the absolute ephemeris. Mean residuals for dynamics, penalised delay and the free ellipse are $+12$, $-218$ and $+23$\,s, with centred rms scatter of 93, 99 and 93\,s. In a retrospective calculation with $\mat V$ alone, fitting separate lines to the last 33 residuals gives $\chi^2=17.17$ for dynamics and 17.22 for the penalised delay. The squared separation of the forecasts falls from 54.24 to 0.022 on removing a line. The short extension could scarcely distinguish their local curvature.
+
+\subsection{Where a free delay orbit conflicts with Gaia}\label{sec:free}
+The free ellipse was a diagnostic specified before the last four sectors. Its deviance is only 0.48 higher than that of the dynamical forecast and its median error is slightly smaller. Table~\ref{tab:orbits} compares the elements. Its period agrees with \gaia, but it moves periastron by about $49^\circ$ and raises the eccentricity. This flexibility can absorb a real perturbation. Fitting a free delay to the noiseless nine-sector dynamical prediction sampled on the 330 training cycles leaves $\chi^2=0.47$ at the adopted precision.
+
+\begin{table}
+\caption{Outer-orbit comparisons. The free ellipse uses 330 primary times. The joint values summarise the prograde solution using individual \gaia\ data and all 41 sectors (Section~\ref{sec:joint}). Its elements describe an effective ellipse over the \gaia\ interval. Periods and periastron offsets from JD 2457936.875 use TCB days. All periastron arguments refer to G or its putative analogue.}\label{tab:orbits}
+\centering
+\setlength{\tabcolsep}{2.15pt}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Quantity & \gaia\ DR4 & Free delay & Joint\\
+\midrule
+$P_2$ (d) & $418.05\pm0.27$ & $418.06\pm1.79$ & $418.16^{+0.25}_{-0.24}$\\
+$e_2$ & $0.5931\pm0.0043$ & $0.832\pm0.066$ & $0.5939^{+0.0046}_{-0.0045}$\\
+$\omega_\gi$ (deg) & $282.37\pm0.44$ & $233.1\pm6.1$ & $282.53^{+0.49}_{-0.50}$\\
+$\tau_2$ (d) & $-129.57\pm0.80$ & $-118.8\pm11.0$ & $-129.09^{+0.81}_{-0.84}$\\
+$i_2$ (deg) & $97.20\pm0.49$ & \dots & $97.19^{+0.43}_{-0.43}$\\
+$K_\gi$ (\kms) & $28.36\pm0.18$ & \dots & $28.38^{+0.21}_{-0.20}$\\
+\bottomrule
+\end{tabular*}
+\par\smallskip\raggedright\footnotesize
+Catalogue errors and local curvature errors for the free fit differ from the joint 16th--84th percentile ranges. A timing ellipse alone supplies neither $i_2$ nor $K_\gi$.
+\end{table}
+
+Which element matters most? An additional control retaining the catalogue period, eccentricity and periastron epoch but changing the angle to $228.5^\circ$ predicts the last four sectors with a median error of 72\,s and $D=19.25$. Agreement on this short interval is possible even at the catalogue eccentricity. In retrospective fits to the 330 training times, fixing only $P_2$ to \gaia\ costs less than 0.001 in $\chi^2$ relative to the free value of 315.50. Fixing $e_2$ costs 13.09. Fixing $\omega_\gi$ costs 43.80 at the eccentricity bound of 0.97, or about 36 with a bound of 0.9999. Fixing both costs 49.56, falling to 19.40 at the larger noise floors. These costs do not add. Dropping any one sector leaves $e_2=0.824$--0.845 and $\omega_\gi=231.3^\circ$--$234.8^\circ$ when free.
+
+We also tested the free ellipse retrospectively on the 28 sectors. Fitting only the 72 training primaries gives a median absolute error of 85.0\,s and $D=293.79$ on the 258 test primaries, close to 81.5\,s and 291.94 for dynamics. This comparison was added after measuring the test eclipses. For the final forecast even the penalised control had moved to 419.80\,d at a catalogue cost of 54.09. Timing alone cannot identify the orbit.
+
+\subsection{Dependence on timing calibration}\label{sec:stress}
+The absolute tests depend on comparing sectors. A free offset for every sector and a common slope erase the gain over fixed propagation on the 28 sectors. Holding the training fits fixed, we minimised the score difference over extra test-sector offsets bounded by $b$ in magnitude. Ties with propagation first occur at $b=115$, 143 and 110\,s for the three respective primary comparisons in Table~\ref{tab:tests}. Moving the last four sectors just 43\,s earlier favours the free ellipse. These worst-case bounds leave the actual timing errors undetermined.
+
+The 96 primary residuals at 1800\,s cadence in the interpolation test have rms 204\,s versus 144\,s for off-phase injections of the template. Four exceed three assigned errors. We retained the largest discrepancy, $-855$\,s in S21. Two S54 measurements reached the grid edge in a white-noise check only. Fitting a line and a scale on the predicted term beyond Keplerian delay gives $1.069\pm0.060$. Excluding 1800\,s data gives $1.032\pm0.081$ for 162 times in 18 sectors. The component is still present at faster cadence.
+
+A separate implementation used a $5\times5$ box, perimeter background, exposure-integrated cosine-tapered template and linear windows with no 418-day term. It recovered 375 primary times, including all 363 in the main series, with a median absolute difference of 58\,s on matched events. Applying the original predictions gave $\chi^2=5.78$ versus 41.86 on 64 events after projection. Median errors were 86.5 versus 255.3\,s on 266 events, then 108.9, 191.6 and 111.8\,s on 36, in Table~\ref{tab:tests} order. For a 30--3000\,d search on all 375 times we used a 115\,s minimum individual error and a 45\,s sector term. Without starting near the giant's period we found a free ellipse with $P_2=416.58\pm1.64$\,d, $e_2=0.839$ and $\omega_\gi=232.7^\circ$ (local error). These tests share the original photons and knowledge of the proposed association.
+
+Other reductions support the timing shape. With S57 excluded, separate amplitudes for propagation and the remaining waveform give scales on the latter of $0.983\pm0.037$ for 301 aligned Quick-Look Pipeline times \citep{qlp} and $0.939\pm0.061$ for 140 TESS-SPOC times \citep*{spoc}. Errors are clustered by sector. Independent ground-based photometry from ASAS-SN \citep{shappee,kochanek,hart} confirms recurrence over 13.7\,yr, but the timing scale of $0.88\pm1.05$ is inconclusive. Two \gaia\ flux deficits sample a single predicted eclipse. Neither a second well-sampled event nor a significant astrometric shift in eclipse was obtained.

@@ -1,0 +1,19 @@
+cff-version: "1.2.0"
+message: >-
+  Please cite the accompanying paper by Sepehr Karimi at
+  output/pdf/TIC_259237597.pdf. The software is MIT licensed.
+  The paper, figures, prose and original derived data are CC BY 4.0
+  to the extent rights are held. See LICENSE.md for scope and credits.
+type: software
+title: "TIC 259237597 eclipse timing and orbital analysis code"
+authors:
+  - family-names: Karimi
+    given-names: Sepehr
+license: MIT
+preferred-citation:
+  type: unpublished
+  title: "A 2.528-day eclipsing binary as the likely companion of the oscillating red giant TIC 259237597"
+  authors:
+    - family-names: Karimi
+      given-names: Sepehr
+  year: 2026

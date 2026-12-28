@@ -1,0 +1,117 @@
+\section{The case for a common orbit}\label{sec:inference}
+
+\subsection{Two measures of the mass ratio}\label{sec:ratio}
+For coplanar orbits and a circular binary the leading perturbation scales with $d=\nu-\mathcal M+e_2\sin\nu$ \citep{bork16}. We take true and mean anomalies $\nu$ and $\mathcal M$ on the same branch.
+
+To leading order the two contributions give
+\begin{equation}
+ \Delta t\simeq Lh+Bd,\qquad
+ B=\frac{q}{1+q}\frac{P_1^2}{2\pi P_2(1-e_2^2)^{3/2}} .
+ \label{eq:split}
+\end{equation}
+Whereas the light-travel coefficient $L$ follows the mass ratio, the gravitational coefficient $B$ follows the giant's fraction of the total mass. The two functions have different phase dependence. For example, $d$ vanishes at periastron, where $h$ generally does not.
+
+We evaluated both functions at the window times with $P_1=P_{\rm w}$ and the catalogue orbit. Excluding S57 leaves 354 primary times. We averaged over the actual cycles within each of the 40 sectors with weights $\max(\sigma_i,125\,{\rm s})^{-2}$, included the common 45\,s term and fitted a line and the two coefficients simultaneously. At the nominal elements we obtain $L=371.8$\,s and $B=187.5$\,s. Allowing for catalogue uncertainty and sector noise gives standard deviations of 18.2 and 9.4\,s. Their different basis functions give contributions of comparable rms despite the different coefficients.
+
+Inverting equations~(\ref{eq:l}) and (\ref{eq:split}) separately gives $q_{\rm L}=0.849$ (0.807--0.890) and $q_{\rm dyn}=0.871$ (0.790--0.960). Intervals include 32\,768 draws of the catalogue elements and sector noise. These estimates share the timing data and the assumed geometry. They omit truncation error in equation~(\ref{eq:split}). Substituting noiseless times from a numerical integration with $q=0.876$ returns 0.863 and 0.857 at the catalogue elements. The consistency is informative at the present precision.
+
+As a retrospective specificity test we substituted the elements of 253\,233 \gaia\ DR4 joint astrometric and single-lined orbits with positive parallax, period and angular axis. With non-negative $L,B$, the target ranks first in fractional reduction of weighted squared residuals relative to a line, at 0.97725 against 0.97359 for the best substitute. Tying the coefficients to a common $0.05\leq q\leq4$ gives 0.97715 against 0.96263. With two amplitudes and the first eight test sectors omitted, the target ranks second. Freeing the projection angle and signs gives ranks four and twelve with and without those sectors. The parent selection used \gaia, and we extended the comparison after inspecting the signal. The rank provides no survey false-alarm probability.
+
+\subsection{Mass scale and individual Gaia measurements}
+Under the common-orbit hypothesis the single-lined mass function is
+\begin{equation}
+ f_M=\frac{P_2K_\gi^3(1-e_2^2)^{3/2}}{2\pi G_{\rm N}}
+ =\frac{M_\AB\sin^3 i_2}{(1+q)^2},\qquad M_\gi=qM_\AB .
+ \label{eq:mass}
+\end{equation}
+The catalogue gives $f_M=0.516$\,\ms. Astrometry places $\sin i_2$ close to unity. This explains why the timing measurement of $q$ determines both masses. Let $f$ denote the fraction of the total \gaia\ $G$-band light contributed by AB. Ignoring internal motion and eclipses for illustration, the photocentre and giant axes satisfy $a_{\rm ph}/a_\gi=1-(1+q)f$. Comparing a physical orbit with the angular displacement therefore tests the light budget.
+
+For the final fit we replaced the catalogue likelihood with individual measurements. We excluded Sky Mapper (index zero), retaining eligible measurements from AF1--AF9. We rejected scans with blends or multiple peaks and samples at or before $1.55\times10^{17}$\,ns on the archive TCB clock (rounded cut). We required finite measurements, positive uncertainties, use in the along-scan astrometric solution and processing flag 0 or 8192. Within each transit we clipped once at three times the scaled median absolute deviation from its median and required five surviving charge-coupled device measurements. Inverse-variance averaging gave 69 positions from 551 measurements, including 63 from AF1. The catalogue count is 549. All 36 transit velocities carry a valid velocity flag. We used the 27 with zero outlier status \citep{blomme}. Eight others have a low cross-correlation peak (status 8) and one also has a brightness flag (status 12). An astrometric motion correction in the velocity reduction couples the calibrations. We added 0.015\,mas and 0.20\,\kms\ in quadrature to the errors.
+
+With fixed corrections for inner motion and eclipses, a Keplerian reconstruction recovered the 14 catalogue parameters within 0.54 of their reported errors, with residuals of 0.035\,mas and 0.30\,\kms\ rms. A separate photocentre and velocity fit gave $418.01\pm0.29$\,d and $e_2=0.5924$ with similar cuts, or $417.59\pm0.24$\,d and 0.5972 using 648 measurements in 73 scans and all 36 velocities (local errors). We subtracted the DR4 \href{https://www.cosmos.esa.int/web/gaia/dr4-parallax-bias-correction}{tentative parallax bias} of $-0.055124$\,mas multiplied by the parallax factor from each position and refitted the parallax. We held the bias fixed. Omitting it chiefly affects the inferred light fraction.
+
+\begin{figure*}
+\centering
+\includegraphics[width=\linewidth]{orbit.pdf}
+\caption{A common orbital solution fitted to the individual measurements. (a) Primary eclipse times relative to equation~(\ref{eq:clock}). The solid curve includes propagation. The dashed curve gives the mass-centre delay after removing a line, and the dotted curve the remaining timing variation, mainly changes in conjunction time. (b) Giant velocities with zero outlier status and predicted motion of AB. Lines illustrate one revolution. (c) Sky displacements after removal of uniform motion and parallax. The horizontal coordinate is the fitted displacement of G along each scan. The solid line summarises the predicted photocentre response. Residuals $\Delta$ below each panel are observed minus fitted values at the actual epochs. Timing bars include the sector term.}\label{fig:orbit}
+\alttext{The combined timing model peaks later and higher than the light delay alone. The giant's velocity varies in antiphase with the predicted velocity of the pair. The photocentre moves less than the giant alone would.}
+\end{figure*}
+
+\subsection{Joint dynamical fit}\label{sec:joint}
+Fig.~\ref{fig:orbit} shows the common solution. We solved $t_j+z_j(t_j)/c=T$ for the emission time of each star at arrival time $T$. We minimised the squared apparent separation using projected velocities $\boldsymbol v_{j,\perp}/(1+v_{j,z}/c)$. The correction relative to the AB mass-centre delay averages $-9.8$\,s at primary eclipse and is 19.6\,s more positive at secondary eclipse. We added the conservative inner potential per unit reduced mass
+\begin{equation}
+ \delta\Phi=-G_{\rm N}M_\AB\left(\lambda_2/r_1^2+\lambda_6/r_1^6\right).
+ \label{eq:aps}
+\end{equation}
+Here $\lambda_2=3G_{\rm N}M_\AB/c^2$ reproduces the leading isolated relativistic apsidal advance. For mean motion $n_1$ we set $\lambda_6=a_1^5\dot\omega_{\rm extra}/(15n_1 f_e)$ with $f_e=(1+1.5e_1^2+e_1^4/8)/(1-e_1^2)^5$. These terms approximate precession and omit dissipative tides, spin misalignment and full relativistic dynamics.
+
+We fitted 363 primary times using equation~(\ref{eq:v}), 372 signed secondary likelihoods and 37 relative primary widths. Given the primary residuals $r_i$ in sector $s$, the shared shift has variance $v_s$ and mean $m_s$,
+\begin{equation}
+ v_s=\left[(45\,{\rm s})^{-2}+\sum_{i\in s}w_i\right]^{-1},
+ \qquad m_s=v_s\sum_{i\in s}w_i r_i ,
+ \label{eq:conditional}
+\end{equation}
+where $w_i=\max(\sigma_i,125\,{\rm s})^{-2}$. For a common secondary depth $d_{\rm s}$ the likelihood relative to no dip is $\exp(d_{\rm s}U-d_{\rm s}^2 I/2)$. We convolved each surface with 125\,s independent jitter and integrated the sector product over the shared shift with seven-point Gauss--Hermite quadrature. Relative widths have a fitted scale and a 1 per cent floor. They use some of the same fluxes as the timings. Their full covariance is unavailable.
+
+Each scan measures the light-weighted projection of the three apparent positions. We included inner motion and light lost in eclipse using the earlier model for the small blocked fractions and the catalogue-constrained fit for the division of pair light. The maximum shifts are 0.002 and 0.014\,mas. We fitted the two position offsets, two proper motions, parallax $\varpi$, $\varpi f$ and $\gamma$ linearly for each trajectory and sky rotation. The radial velocity of the giant is $\gamma+\dot z_\gi$ at emission. We assumed no other source of light.
+
+We used Gaussian constraints $M_{\rm B}/M_\AB=0.28\pm0.05$, $|i_1-90^\circ|=6.18^\circ\pm0.80^\circ$ and $\dot\omega_{\rm extra}=0.30\pm0.30$\,deg\,yr$^{-1}$, the last restricted to 0--1.5\,deg\,yr$^{-1}$. The first two partly reflect the opening eclipse profile. Other parameters had locally uniform priors within bounds. The mass scale assumes that G supplies the measured velocities, that AB is its only companion in the outer orbit and that the same orbit produces both timing terms. We used no separate likelihood for stellar evolution, seismology or the velocity of A. The catalogue still informs coordinates, numerical scales and search bounds.
+
+For each of four local orientations we used scrambled Sobol draws from Gaussian proposals based on the 17-dimensional local covariance with standard deviations inflated by 1.055. We reintegrated trajectories and weighted by posterior density divided by proposal density. Marginalising seven linear coefficients contributes $\sqrt{\det\mat C_{\rm lin}}/\varpi$ for linear covariance $\mat C_{\rm lin}$ and a flat light fraction. Of 8192 prograde proposals 6622 were in bounds and the effective sample size was 5564. Increasing integration resolution from 72 to 168 steps per inner orbit changed the optimum cost by less than 0.002. These checks concern local numerical accuracy. They do not assign probabilities to the four orientations.
+
+\subsection{Masses, geometry and eclipse profiles}\label{sec:flux}
+Table~\ref{tab:masses} gives the resulting masses. The near-aligned prograde solution gives $q=0.874$ (0.838--0.911), consistent with both timing estimates in Section~\ref{sec:ratio}. It gives $K_\AB=24.80$ (23.80--25.83)\,\kms\ and $L=382.7$ (367.0--398.7)\,s. The fitted parallax after correction is 1.9995 (1.9920--2.0071)\,mas and the photocentre semimajor axis is 1.482 (1.469--1.496)\,mas. The relative orbit has semimajor axis 1.657\,au and closest approach about 145\,\rs. Reflecting the inner inclination or reversing the relative node gives comparably good solutions. A search in $15^\circ$ steps of relative node for both inclination signs found no competitive additional family, although 12 of 48 fits reached their iteration limit.
+
+\begin{table*}
+\centering
+\caption{Masses of G and AB, mutual inclination and pair fraction $f$ of the \gaia\ light. Medians and, for the masses, 16th--84th percentiles are conditional on the indicated family, noise model and assignment of the eclipses. $\Delta C$ is the change in penalised $-2\ln\mathcal L$ at the optimum. The final row changes the velocity inputs and is a sensitivity test within the near-aligned family.}\label{tab:masses}
+\renewcommand{\arraystretch}{1.13}
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccrrr@{}}
+\toprule
+Solution & $M_\gi$ (\ms) & $M_\AB$ (\ms) & $i_{\rm mut}$ (deg) & $f$ (per cent) & $\Delta C$\\
+\midrule
+Near-aligned prograde & $1.620\ [1.496,1.755]$ & $1.854\ [1.784,1.930]$ & 1.68 & 8.64 & 0.00\\
+Near-aligned retrograde & $1.656\ [1.523,1.790]$ & $1.874\ [1.799,1.949]$ & 178.33 & 8.60 & 0.86\\
+Reflected prograde & $1.652\ [1.525,1.788]$ & $1.873\ [1.799,1.949]$ & 13.12 & 8.54 & 2.78\\
+Reflected retrograde & $1.697\ [1.567,1.842]$ & $1.897\ [1.821,1.976]$ & 166.86 & 8.49 & 3.37\\
+Velocity correction & $1.676\ [1.544,1.812]$ & $1.919\ [1.842,1.995]$ & 1.67 & 9.26 & \dots\\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+The joint elements in Table~\ref{tab:orbits} summarise a Keplerian fit to 161 synthetic states over the same 1820\,d interval as in the forecasts. At the optimum, the effective period is 418.157\,d, the initial osculating period 418.408\,d and the interval between successive periastra about 418.221\,d. We report the descriptive linear ephemeris for Fig.~\ref{fig:orbit},
+\begin{equation}
+ \bjd=2459869.4734642+2.527863368\,n .
+ \label{eq:clock}
+\end{equation}
+Future predictions require propagating the state.
+
+As a check we replaced all \textit{TESS} summary terms by 103\,954 fluxes in 735 windows. We modelled exposure-integrated occultations of two discs with quadratic limb darkening, whitened the data and removed local quadratic baselines. A common multiplicative scale per sector had a 3 per cent Gaussian dispersion, increased to 15 per cent for the truncated S54. We broadened the mass-fraction and inclination priors to widths of 0.08 and $1.8^\circ$. Sampling along the curved correlation between radius ratio, dilution and impact parameter gave $M_\gi=1.596$ (1.520--1.673)\,\ms\ and $M_\AB=1.841$ (1.796--1.888)\,\ms. The fitted radii are $1.697$ (1.654--1.745) and $0.479$ (0.465--0.493)\,\rs\ for A and B. The pair supplies 7.70 per cent of the \textit{TESS} flux and 8.65 per cent in $G$. The separate 69-scan Keplerian fit gives 8.65 per cent in $G$ with the parallax correction and 7.38 per cent without it.
+
+These narrower intervals rely on common surface brightness laws and radii. We retain the timing-based intervals. The division of mass within AB is sensitive to the prior. With a width of 0.12 on the mass fraction, $M_{\rm B}=0.51\pm0.17$\,\ms. The fitted $e_1\cos\omega_1$ moves from $-0.00191$ to $-0.00012$ when only the 200\,s cadence is used. We cannot establish a unique inner eccentricity vector.
+
+\subsection{A residual in the shallow eclipses}\label{sec:lag}
+The primary forecasts provide the main timing evidence. After fitting the orbit, the secondaries in S58--60 and S73--76 still appear late relative to those in the other 34 sectors. We chose the groups after inspecting the residuals. A common phase shift cancels from this comparison. The 270\,s offset against the preliminary forecast is a separate measurement (Section~\ref{sec:score}).
+
+\begin{figure}
+\centering
+\includegraphics[width=\columnwidth]{secondary.pdf}
+\caption{Secondary likelihoods relative to each curve's maximum. Trial lags shift the fitted conjunctions at fixed orbit. For each group we profile a single non-negative depth after summing signed measurements, so $2\ln\mathcal L=\max(0,\sum U)^2/\sum I$ up to a constant. Dashed curves omit two image-affected events. The text reports simultaneous orbital refits.}\label{fig:secondary}
+\alttext{The secondary likelihood peaks later in the selected sectors in both reductions. Removing two eclipses reduces the difference. The two panels use largely the same exposures.}
+\end{figure}
+
+Fig.~\ref{fig:secondary} compares the signed profiles. Refitting the orbit, depth and a common extra lag for the seven sectors gives $+670\pm170$\,s in the main extraction and $+846\pm232$\,s in the $5\times5$ box. Fitting the two passages separately in the same fit gives $+442\pm252$ and $+824\pm212$\,s in the main extraction, but $+1095\pm319$ and $+639\pm291$\,s in the box. The ordering reverses. These are local errors conditional on the selected groups.
+
+Two image disturbances contribute. During ingress at cycle 11.5 in S58 the target and a field star moved together by 0.042 pixels. The box brightened by 2579\,ppm, about five times the eclipse depth, whereas the SPOC aperture changed by $-57$\,ppm. At cycle 199.5 in S76 two exposures during egress show vertical broadening, with flux redistributed from the central row into both adjacent rows. Dropping both eclipses leaves $+590\pm172$\,s in the main extraction and $+674\pm229$\,s in the box. Refitting the exposure-integrated disc model gives $+555\pm168$\,s. Allowing separate shifts for each passage and eclipse type gives primary shifts of only $+26\pm31$ and $+23\pm28$\,s in that model.
+
+The intervals span roughly $-16$ to $+63$ and $-29$ to $+77$\,d from periastron. A step within 15\,d of periastron gives only $+168\pm289$\,s at fixed orbit after the exclusions. With the two affected eclipses removed and depth fixed at 513\,ppm, we scanned 185 pairs of runs of one to five consecutive sectors with centres $418\pm42$\,d apart. For each pair we compared both runs with a shared outside reference and took the weaker likelihood gain if the signs agreed, zero otherwise. In 16\,384 trials per noise model, at least one pair matched or exceeded the selected statistic in 22, 31 and 35 per cent of trials for Gaussian noise, translated off-eclipse fluctuations and sector sign reversals, respectively. Pooling the runs instead gave a stronger best pair, S59--60 and S73--76, matched in 0.5--4.0 per cent of trials. These exploratory frequencies depend on the statistic and search.
+
+Omitting all 64 selected secondaries while retaining every primary and \gaia\ measurement predicts a physical contrast of $-59$\,s (central 95 per cent range $-168$ to $+52$\,s) in the secondary time relative to the adjacent primary midpoint. Residual image effects, correlated noise or changes in surface brightness could bias the shallow profiles. Neither a cause nor recurrence at periastron is established.
+
+\subsection{How conditional is the giant mass?}
+In a separate importance calculation for the near-aligned family, removing those 64 secondaries changes the mass medians from 1.619 to 1.590\,\ms\ for G and 1.854 to 1.834\,\ms\ for AB. With the box extraction the corresponding giant medians are 1.531 and 1.512\,\ms. The 0.088\,\ms\ difference between extractions exceeds the 0.028\,\ms\ shift on deleting the events in the main extraction. We retain the conditional intervals in Table~\ref{tab:masses}.
+
+Forcing the catalogue value $M_\gi=0.974$\,\ms\ raises the profiled cost by 34.93, or 30.00 with primary times and \gaia\ alone. Increasing the independent and sector timing floors to 200 and 75\,s reduces the increase to 15.03. Excluding S58--60 and S73--76 removes 62 primary times and reduces it to 9.88.
+
+A more consequential uncertainty is timing error coherent over the outer orbit. An arbitrary 418.05-day sinusoid common to both eclipse types improves the free-mass optimum by only 0.23, yet increases the local mass uncertainty from 0.131 to 0.465\,\ms. At the low mass a 78\,s semiamplitude reduces the cost difference to 5.26. A surface-heating model gives below 0.14\,s even in the most extreme variant tested. This specific mechanism appears insufficient. Other coherent biases could broaden the intervals in Table~\ref{tab:masses}.

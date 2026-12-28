@@ -1,0 +1,66 @@
+\documentclass[fleqn,usenatbib]{mnras}
+\usepackage{newtxtext,newtxmath}
+\usepackage{amsmath,graphicx,booktabs,xcolor}
+\definecolor{link}{HTML}{075C78}
+\definecolor{mark}{HTML}{415865}
+\hypersetup{colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,
+  bookmarksnumbered=true,bookmarksopen=false,pdfauthor={Sepehr Karimi},
+  pdftitle={A 2.528-day eclipsing binary as the likely companion of the oscillating red giant TIC 259237597},
+  pdfsubject={A candidate hierarchical triple tested with TESS eclipse times and the Gaia orbit}}
+\setlength{\mathindent}{0pt}
+\setlength{\emergencystretch}{1.0em}
+\newcommand{\ms}{\ensuremath{\mathrm{M}_{\odot}}}
+\newcommand{\rs}{\ensuremath{\mathrm{R}_{\odot}}}
+\newcommand{\kms}{\ensuremath{\mathrm{km}\,\mathrm{s}^{-1}}}
+\newcommand{\mhz}{\ensuremath{\mu\mathrm{Hz}}}
+\newcommand{\AB}{\mathrm{AB}}
+\newcommand{\gi}{\mathrm{G}}
+\newcommand{\gaia}{\textit{Gaia}}
+\newcommand{\bjd}{\ensuremath{\mathrm{BJD}_{\mathrm{TDB}}}}
+\newcommand{\mat}[1]{\boldsymbol{\mathsf{#1}}}
+\newcommand{\alttext}[1]{\par\smallskip\noindent\parbox{\linewidth}{\footnotesize\color{mark}\textit{Alt text:} #1}\par}
+\newcommand{\refdoi}[2]{\href{https://doi.org/#1}{#2}}
+\newcommand{\zenid}[1]{\refdoi{10.5281/zenodo.#1}{Zenodo, doi:10.5281/zenodo.#1}}
+\newcommand{\arxivref}[1]{preprint, \href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\providecommand{\natexlab}[1]{#1}
+\raggedbottom
+\setlength{\textfloatsep}{11pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{11pt plus 2pt minus 2pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\brokenpenalty=10000
+\graphicspath{{../figures/}}
+\makeatletter
+% mnras 3.0 redefines caption after hyperref. Give each float one anchor.
+\def\caption{\H@refstepcounter\@captype\@dblarg{\@caption\@captype}}
+\def\@maketitle{\par\begingroup\raggedright
+ {\huge\bfseries\@title\par}\vskip 10pt
+ {\Large\@author\par}\endgroup\vskip 12pt}
+\def\ps@article{%
+ \def\@oddhead{\hfill\large\itshape\@shorttitle\quad\upshape\thepage}%
+ \def\@evenhead{\large\thepage\quad\itshape S. Karimi\hfill}%
+ \let\@oddfoot\@empty\let\@evenfoot\@empty}
+\def\ps@titlepage{\ps@article
+ \def\@oddhead{\small\color{mark}\textsc{Stellar systems}\hfill TIC 259237597\quad\thepage}%
+ \let\@evenhead\@oddhead}
+\makeatother
+\title[A candidate triple with an oscillating giant]{A 2.528-day eclipsing binary as the likely companion\\of the oscillating red giant TIC\,259237597}
+\author[Sepehr Karimi]{Sepehr Karimi}
+\date{}
+\begin{document}
+\pagestyle{article}
+\maketitle
+\begin{abstract}
+We propose that the pair producing the catalogued 2.528-day eclipses in TIC\,259237597 supplies the unseen mass in the 418-day orbit of its oscillating red giant. The giant's \gaia\ orbit predicts the sign and phase of the light-travel delay. In a nearly coplanar model, gravity shifts conjunctions by 221\,s rms, comparable to the 231\,s rms propagation signal. After testing curvature in eight archival \textit{TESS} sectors, the three-body model predicted 258 primary eclipses in 28 withheld sectors with a median absolute error of 81.5\,s, against 241.0\,s for the fixed \gaia\ delay. A free delay ellipse gave 85.0\,s retrospectively. Over four further sectors, advance forecasts gave 69.0\,s for dynamics, 207.2\,s for a \gaia-constrained delay and 66.6\,s for the free ellipse. The latter favours $e=0.83$ and $\omega=233^\circ$, inconsistent with \gaia's 0.59 and $282^\circ$. Assuming a common orbit, near-aligned prograde geometry and the adopted timing errors, we infer $1.62^{+0.13}_{-0.12}$ and $1.85^{+0.08}_{-0.07}$\,\ms\ for giant and pair. Omitting secondaries with an unexplained delay in seven retrospectively selected sectors lowers the medians by about 0.03 and 0.02\,\ms. Timing errors coherent with the outer orbit could substantially widen the intervals. The acoustic spacing of 4.232\,\mhz\ implies a giant radius near 12\,\rs\ at this mass. We favour a common orbit. A tuned blend can also fit the data, and the faint spectrum's inferred motion depends on the template. Relative velocities and sky positions could test the association.
+\end{abstract}
+\begin{keywords}
+asteroseismology -- astrometry -- binaries: eclipsing -- stars: individual: TIC\,259237597
+\end{keywords}
+\input{observations}
+\input{predictions}
+\input{inference}
+\input{diagnostics}
+\input{discussion}
+\input{references}
+\label{lastpage}
+\end{document}
